@@ -104,6 +104,29 @@ function renderEvidence() {
         }
       : original;
   const loc = c && locateQuote(s.source, c.source_quote);
+  const errors = (s.judge.claims || []).filter(c=>c.label==="contradicted").length;
+  const missing = (s.judge.key_facts || []).filter(f=>f.covered===false).length;
+  $("coverage-count").textContent = document.documentElement.lang==="en" ?
+    "Historical judge · "+errors+" contradicted claims / "+missing+" omitted facts. Counted separately." :
+    "历史裁判 · 已写内容中有 "+errors+" 条写错，另有 "+missing+" 项要点遗漏。两项分别计数。";
+  const amounts = $("amount-check");
+  amounts.replaceChildren();
+  amounts.hidden = true;
+  if (kind === "claim" && loc && c?.label === "contradicted") {
+    // A pair is comparable only when each side has one unambiguous amount in the same unit.
+    const values = text => text.match(/\d+(?:\.\d+)?\s*亿元/g) || [];
+    const a = values(c.source_quote), b = values(c.text);
+    if (a.length === 1 && b.length === 1 && parseFloat(a[0]) !== parseFloat(b[0])) {
+      const en = document.documentElement.lang === "en";
+      amounts.hidden = false;
+      for (const [caption, value] of [[en?"Filing":"原文",a[0]],[en?"Summary":"摘要",b[0]]]) {
+        const item = document.createElement("div"), amount = document.createElement("strong");
+        amount.textContent = value;
+        item.append(caption,amount);
+        amounts.append(item);
+      }
+    }
+  }
   document.dispatchEvent(new CustomEvent('demo-insight',{detail:[`样本 ${selected} · ${kind==='claim'?'断言':'覆盖项'} ${picked+1}。${loc?'已在公告定位引文；仍需判断它是否支持结论。':'尚无可定位引文，需直接核对原文。'}`,`Sample ${selected} · ${kind} ${picked+1}. ${loc?'Quotation found in the filing. Check whether it supports the conclusion.':'No quotation located; inspect the filing directly.'}`]}));
   $("source").innerHTML = loc
     ? `${esc(s.source.slice(0, loc.start))}<mark>${esc(s.source.slice(loc.start, loc.end))}</mark>${esc(s.source.slice(loc.end))}`
@@ -138,6 +161,7 @@ function renderEvidence() {
   $("review-form").querySelector("button").disabled = !c;
 }
 
+document.addEventListener("demo-language",()=>{if (dataset && current()) renderEvidence();});
 function renderCase() {
   const s = current();
   picked = 0;
