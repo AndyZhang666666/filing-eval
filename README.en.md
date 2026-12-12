@@ -1,12 +1,16 @@
 # Filing Eval
 
-[中文](README.md) · [Project index](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.en.md) · [Live demo](https://andyzhang666666.github.io/demos/filing-eval/)
+[中文](README.md) · [Project index](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.en.md) · [Live demo](https://andyzhang666666.github.io/demos/filing-eval/#f05)
 
-Can a factually correct summary still omit information that changes a decision?
+**One summary turns 120 million into 1.2 billion. Another reports five votes in favor but omits both votes against.**
+
+[Check the amount in f05](https://andyzhang666666.github.io/demos/filing-eval/#f05), then [look for dissent in h06](https://andyzhang666666.github.io/demos/filing-eval/#h06). Every number the second summary kept is correct. Checking only the sentences it contains would miss the directors’ objections.
+
+The Chinese interface replays 28 fictional announcements without a key. [Cases and coverage tests](data/golden/hard.js) · [Scoring logic](lib/score.js)
 
 ![Actual Filing Eval interface](https://andyzhang666666.github.io/assets/work/showcase/filing-crop.jpg)
 
-## Product decisions
+## Two separate checks
 
 - Review false claims and missing facts separately.
 - Keep source, summary and saved judge output together, with human review stored separately.

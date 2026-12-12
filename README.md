@@ -1,12 +1,16 @@
 # Filing Eval · 公告事实与遗漏复核
 
-[在线体验](https://andyzhang666666.github.io/demos/filing-eval/) · [English](README.en.md) · [作品索引](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.md)
+[在线体验](https://andyzhang666666.github.io/demos/filing-eval/#f05) · [English](README.en.md) · [作品索引](https://github.com/AndyZhang666666/AndyZhang666666/blob/main/PROJECTS.md)
 
-摘要没有写错，是否就足够完整？
+**一份摘要把 1.2 亿写成 12 亿。另一份写对了 5 票同意，却没提 2 票反对。**
+
+先在 [f05 核对金额](https://andyzhang666666.github.io/demos/filing-eval/#f05)，再打开 [h06 找遗漏](https://andyzhang666666.github.io/demos/filing-eval/#h06)。第二份摘要保留的数字都对。只审摘要里写出来的句子，就看不到独立董事为什么反对。
+
+公开页回放 28 条模拟公告的历史结果，无需密钥。查看[样本与覆盖判据](data/golden/hard.js)和[评分代码](lib/score.js)。
 
 ![Filing Eval · 公告事实与遗漏复核的实际产品界面](https://andyzhang666666.github.io/assets/work/showcase/filing-crop.jpg)
 
-## 值得看的设计
+## 断言和覆盖分开审
 
 - 断言错误和关键遗漏分别核验，避免总分掩盖风险。
 - 原文、摘要和历史裁判并列，人工判断单独记录。
