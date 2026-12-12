@@ -8,7 +8,7 @@
       name="description"
       content="从摘要断言追溯模拟公告原文，查看历史核验、遗漏和争议，留下自己的本地复核记录。无需 API Key。"
     />
-    <link rel="stylesheet" href="./style.css?v=20261025-review-2" /><link rel="stylesheet" href="./review-desk.css?v=20261027" />
+    <link rel="stylesheet" href="./style.css?v=20261025-review-2" /><link rel="stylesheet" href="./review-desk.css?v=20261212" />
   <link rel="stylesheet" href="./continuity/shell.css"><script defer src="./continuity/shell.js"></script><script defer src="./continuity/labels.js"></script></head>
   <body><div class="demo-context" data-demo-card="filing" data-guide-zh="选一条断言，核对公告原句，再记下你的判断。" data-guide-en="Select a claim, inspect the filing passage and record your own judgement."><div class="context-row"><a href="/works/#project-filing">← 返回作品卡</a><strong>Filing Eval</strong><button type="button" aria-label="Switch to English">EN</button></div><output aria-live="polite">选一条断言，核对公告原句，再记下你的判断。</output></div>
     <header class="viewer">
@@ -41,6 +41,8 @@
           <p id="case-note"></p>
         </div>
         <div id="case-facts" class="facts"></div>
+        <p class="coverage-count" id="coverage-count"></p>
+        <div id="amount-check" hidden></div>
         <div class="workspace">
           <section class="panel">
             <h2>摘要与原子断言</h2>
@@ -113,6 +115,6 @@
     <footer>
       所有公司、公告和数据均为构造样本。回放只展示已记录输出，不提供新文本实时核验，不代替人工审核。
     </footer>
-    <script src="./app.js?v=20261025-review-2" type="module"></script>
+    <script src="./app.js?v=20261212" type="module"></script>
   </body>
 </html>
